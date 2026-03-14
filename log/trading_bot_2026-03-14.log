@@ -118,3 +118,53 @@
 2026-03-14 22:04:27,160 [INFO] trading_bot.client - Current price | SOLUSDT = 86.9
 2026-03-14 22:04:27,160 [ERROR] trading_bot - Validation error: SELL stop price (125.0) must be BELOW current price (86.9).
   Suggested: --stop-price 85.16 --price 84.29
+2026-03-14 22:18:01,501 [INFO] trading_bot - ============================================================
+2026-03-14 22:18:01,501 [INFO] trading_bot - Session started at 2026-03-14 22:18:01
+2026-03-14 22:18:01,501 [INFO] trading_bot - Log file: log\trading_bot_2026-03-14.log
+2026-03-14 22:18:01,501 [DEBUG] trading_bot.validators - Validation passed | symbol=SOLUSDT side=SELL type=STOP qty=1.0 price=120.0 stop_price=125.0
+2026-03-14 22:18:01,501 [INFO] trading_bot.client - Initializing Binance Futures Testnet client
+2026-03-14 22:18:01,935 [INFO] trading_bot.client - Client initialized. Futures URL: https://testnet.binancefuture.com/fapi
+2026-03-14 22:18:02,575 [INFO] trading_bot.client - Current price | SOLUSDT = 86.91
+2026-03-14 22:18:02,577 [ERROR] trading_bot - Validation error: SELL stop price (125.0) must be BELOW current price (86.91).
+  Suggested: --stop-price 85.17 --price 84.3
+2026-03-14 22:18:06,929 [INFO] trading_bot - ============================================================
+2026-03-14 22:18:06,929 [INFO] trading_bot - Session started at 2026-03-14 22:18:06
+2026-03-14 22:18:06,929 [INFO] trading_bot - Log file: log\trading_bot_2026-03-14.log
+2026-03-14 22:18:06,929 [DEBUG] trading_bot.validators - Validation passed | symbol=SOLUSDT side=BUY type=LIMIT qty=1.0 price=100.0 stop_price=None
+2026-03-14 22:18:06,929 [INFO] trading_bot.client - Initializing Binance Futures Testnet client
+2026-03-14 22:18:07,286 [INFO] trading_bot.client - Client initialized. Futures URL: https://testnet.binancefuture.com/fapi
+2026-03-14 22:18:07,479 [INFO] trading_bot.client - Current price | SOLUSDT = 86.91
+2026-03-14 22:18:07,479 [ERROR] trading_bot - Validation error: BUY limit price (100.0) must be BELOW current price (86.91).
+  Suggested: --price 82.5645
+2026-03-14 22:18:55,943 [INFO] trading_bot - ============================================================
+2026-03-14 22:18:55,943 [INFO] trading_bot - Session started at 2026-03-14 22:18:55
+2026-03-14 22:18:55,943 [INFO] trading_bot - Log file: log\trading_bot_2026-03-14.log
+2026-03-14 22:18:55,943 [DEBUG] trading_bot.validators - Validation passed | symbol=SOLUSDT side=BUY type=LIMIT qty=1.0 price=82.5645 stop_price=None
+2026-03-14 22:18:55,943 [INFO] trading_bot.client - Initializing Binance Futures Testnet client
+2026-03-14 22:18:56,614 [INFO] trading_bot.client - Client initialized. Futures URL: https://testnet.binancefuture.com/fapi
+2026-03-14 22:18:57,133 [INFO] trading_bot.client - Current price | SOLUSDT = 86.94
+2026-03-14 22:18:57,133 [INFO] trading_bot.orders - LIMIT order | BUY 1.0 SOLUSDT @ 82.5645
+2026-03-14 22:18:57,133 [INFO] trading_bot.client - Sending order request : {'symbol': 'SOLUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 1.0, 'price': 82.5645, 'timeInForce': 'GTC'}
+2026-03-14 22:18:57,582 [ERROR] trading_bot.client - Binance API error | status=400 | code=-4014 | message=Price not increased by tick size.
+2026-03-14 22:18:57,582 [ERROR] trading_bot - Order placement failed: APIError(code=-4014): Price not increased by tick size.
+2026-03-14 22:19:07,877 [INFO] trading_bot - ============================================================
+2026-03-14 22:19:07,877 [INFO] trading_bot - Session started at 2026-03-14 22:19:07
+2026-03-14 22:19:07,877 [INFO] trading_bot - Log file: log\trading_bot_2026-03-14.log
+2026-03-14 22:19:07,877 [DEBUG] trading_bot.validators - Validation passed | symbol=SOLUSDT side=BUY type=LIMIT qty=1.0 price=82.5647 stop_price=None
+2026-03-14 22:19:07,893 [INFO] trading_bot.client - Initializing Binance Futures Testnet client
+2026-03-14 22:19:08,397 [INFO] trading_bot.client - Client initialized. Futures URL: https://testnet.binancefuture.com/fapi
+2026-03-14 22:19:09,009 [INFO] trading_bot.client - Current price | SOLUSDT = 86.92
+2026-03-14 22:19:09,009 [INFO] trading_bot.orders - LIMIT order | BUY 1.0 SOLUSDT @ 82.5647
+2026-03-14 22:19:09,009 [INFO] trading_bot.client - Sending order request : {'symbol': 'SOLUSDT', 'side': 'BUY', 'type': 'LIMIT', 'quantity': 1.0, 'price': 82.5647, 'timeInForce': 'GTC'}
+2026-03-14 22:19:09,482 [ERROR] trading_bot.client - Binance API error | status=400 | code=-4014 | message=Price not increased by tick size.
+2026-03-14 22:19:09,482 [ERROR] trading_bot - Order placement failed: APIError(code=-4014): Price not increased by tick size.
+2026-03-14 22:21:38,162 [INFO] trading_bot - ============================================================
+2026-03-14 22:21:38,162 [INFO] trading_bot - Session started at 2026-03-14 22:21:38
+2026-03-14 22:21:38,162 [INFO] trading_bot - Log file: log\trading_bot_2026-03-14.log
+2026-03-14 22:21:38,162 [DEBUG] trading_bot.validators - Validation passed | symbol=ETHUSDT side=BUY type=MARKET qty=0.05 price=None stop_price=None
+2026-03-14 22:21:38,162 [INFO] trading_bot.client - Initializing Binance Futures Testnet client
+2026-03-14 22:21:38,758 [INFO] trading_bot.client - Client initialized. Futures URL: https://testnet.binancefuture.com/fapi
+2026-03-14 22:21:38,758 [INFO] trading_bot.orders - MARKET order | BUY 0.05 ETHUSDT
+2026-03-14 22:21:38,758 [INFO] trading_bot.client - Sending order request : {'symbol': 'ETHUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': 0.05}
+2026-03-14 22:21:39,317 [INFO] trading_bot.client - Order response : {'orderId': 8543795427, 'symbol': 'ETHUSDT', 'status': 'NEW', 'clientOrderId': 'x-Cb7ytekJ99d81a70f47495df2dd70', 'price': '0.00', 'avgPrice': '0.00', 'origQty': '0.050', 'executedQty': '0.000', 'cumQty': '0.000', 'cumQuote': '0.00000', 'timeInForce': 'GTC', 'type': 'MARKET', 'reduceOnly': False, 'closePosition': False, 'side': 'BUY', 'positionSide': 'BOTH', 'stopPrice': '0.00', 'workingType': 'CONTRACT_PRICE', 'priceProtect': False, 'origType': 'MARKET', 'priceMatch': 'NONE', 'selfTradePreventionMode': 'EXPIRE_MAKER', 'goodTillDate': 0, 'updateTime': 1773507099219}
+2026-03-14 22:21:39,333 [INFO] trading_bot - Order placed successfully.

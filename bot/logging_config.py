@@ -2,7 +2,7 @@ import logging
 import os
 from datetime import datetime
 
-LOG_DIR = "logs"
+LOG_DIR = "log"
 
 
 def setup_logging(name: str = "trading_bot") -> logging.Logger:
