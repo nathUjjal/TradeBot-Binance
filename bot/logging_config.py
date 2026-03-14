@@ -7,14 +7,21 @@ LOG_DIR = "logs"
 
 def setup_logging(name: str = "trading_bot") -> logging.Logger:
     os.makedirs(LOG_DIR, exist_ok=True)
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    log_file = os.path.join(LOG_DIR, f"trading_bot_{timestamp}.log")
+
+    # One file per day — all runs on the same day share the same log file
+    date_str = datetime.now().strftime("%Y-%m-%d")
+    log_file = os.path.join(LOG_DIR, f"trading_bot_{date_str}.log")
 
     logger = logging.getLogger(name)
+
+    # Avoid adding duplicate handlers if setup_logging is called more than once
+    if logger.handlers:
+        return logger
+
     logger.setLevel(logging.DEBUG)
 
-    # File handler — captures everything (DEBUG and above)
-    fh = logging.FileHandler(log_file)
+    # File handler — appends to today's file across multiple runs
+    fh = logging.FileHandler(log_file, mode="a", encoding="utf-8")
     fh.setLevel(logging.DEBUG)
     fh.setFormatter(logging.Formatter(
         "%(asctime)s [%(levelname)s] %(name)s - %(message)s"
@@ -28,5 +35,7 @@ def setup_logging(name: str = "trading_bot") -> logging.Logger:
     logger.addHandler(fh)
     logger.addHandler(ch)
 
-    logger.info(f"Logging initialized. Log file: {log_file}")
+    logger.info(f"{'='*60}")
+    logger.info(f"Session started at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    logger.info(f"Log file: {log_file}")
     return logger

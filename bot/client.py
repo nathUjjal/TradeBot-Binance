@@ -2,6 +2,7 @@ import logging
 from binance.client import Client
 from binance.exceptions import BinanceAPIException, BinanceRequestException
 import time
+
 logger = logging.getLogger("trading_bot.client")
 
 FUTURES_TESTNET_URL = "https://testnet.binancefuture.com/fapi"
@@ -19,12 +20,23 @@ class BinanceFuturesClient:
         self._client.FUTURES_URL = FUTURES_TESTNET_URL
         logger.info(f"Client initialized. Futures URL: {FUTURES_TESTNET_URL}")
 
+    def get_price(self, symbol: str) -> float:
+        """Fetch the latest market price for a symbol."""
+        try:
+            ticker = self._client.futures_symbol_ticker(symbol=symbol)
+            price = float(ticker["price"])
+            logger.info(f"Current price | {symbol} = {price}")
+            return price
+        except BinanceAPIException as e:
+            logger.error(f"Failed to fetch price for {symbol}: {e.message}")
+            raise
+
     def place_order(self, **params) -> dict:
         """Place a futures order and return the raw API response."""
-        logger.info(f"Sending order request → {params}")
+        logger.info(f"Sending order request : {params}")
         try:
             response = self._client.futures_create_order(**params)
-            logger.info(f"Order response ← {response}")
+            logger.info(f"Order response : {response}")
             return response
 
         except BinanceAPIException as e:

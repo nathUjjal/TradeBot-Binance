@@ -98,3 +98,30 @@ def validate_order_params(
         "price": price,
         "stop_price": stop_price,
     }
+
+def validate_stop_order_prices(side: str, price: float, stop_price: float, current_price: float):
+    if side == "BUY":
+        if stop_price <= current_price:
+            suggested_stop  = round(current_price * 1.02, 2)
+            suggested_price = round(current_price * 1.03, 2)
+            raise ValueError(
+                f"BUY stop price ({stop_price}) must be ABOVE current price ({current_price}).\n"
+                f"  Suggested: --stop-price {suggested_stop} --price {suggested_price}"
+            )
+        if price <= stop_price:
+            raise ValueError(
+                f"BUY limit price ({price}) must be ABOVE stop price ({stop_price})."
+            )
+
+    if side == "SELL":
+        if stop_price >= current_price:
+            suggested_stop  = round(current_price * 0.98, 2)
+            suggested_price = round(current_price * 0.97, 2)
+            raise ValueError(
+                f"SELL stop price ({stop_price}) must be BELOW current price ({current_price}).\n"
+                f"  Suggested: --stop-price {suggested_stop} --price {suggested_price}"
+            )
+        if price >= stop_price:
+            raise ValueError(
+                f"SELL limit price ({price}) must be BELOW stop price ({stop_price})."
+            )

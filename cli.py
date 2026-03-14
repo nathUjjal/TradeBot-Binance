@@ -127,7 +127,7 @@ def main():
     api_secret = os.getenv("API_SECRET", "").strip()
     if not api_key or not api_secret:
         print(
-            "\n❌  Missing credentials.\n"
+            "\n  Missing credentials.\n"
             "    Create a .env file with:\n"
             "      BINANCE_API_KEY=your_key\n"
             "      BINANCE_API_SECRET=your_secret\n"
@@ -146,7 +146,7 @@ def main():
             stop_price=args.stop_price,
         )
     except ValidationError as exc:
-        print(f"\n❌  Validation error: {exc}\n")
+        print(f"\n  Validation error: {exc}\n")
         logger.error(f"Validation failed: {exc}")
         sys.exit(1)
 
@@ -160,7 +160,7 @@ def main():
     try:
         client = BinanceFuturesClient(api_key, api_secret)
     except Exception as exc:
-        print(f"\n❌  Failed to initialise Binance client: {exc}\n")
+        print(f"\n  Failed to initialise Binance client: {exc}\n")
         logger.error(f"Client initialisation failed: {exc}")
         sys.exit(1)
 
@@ -182,11 +182,14 @@ def main():
             )
 
         print_response(response)
-        print(f"\n✅  Order placed successfully!\n")
+        print(f"\n  Order placed successfully!\n")
         logger.info("Order placed successfully.")
-
+    except ValueError as e:
+        print(f"\n  Validation Error: {e}")
+        logger.error(f"Validation error: {e}")
+        sys.exit(1)
     except Exception as exc:
-        print(f"\n❌  Order failed: {exc}\n")
+        print(f"\n  Order failed: {exc}\n")
         logger.error(f"Order placement failed: {exc}")
         sys.exit(1)
 
